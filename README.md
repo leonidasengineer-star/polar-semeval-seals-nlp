@@ -7,7 +7,7 @@
 This repository contains the code, experiments, and analysis for the **Seals-NLP** system submitted to **SemEval-2026 Task 9 POLAR Subtask 1** (binary polarization detection on English social media text).
 
 We compare:
-- Fully fine-tuned encoder-only transformers (BERT-base, DeBERTa-v3-large, **ModernBERT-large**)
+- Fully fine-tuned encoder-only transformers (BERT-base, DeBERTa-v3-large, ModernBERT-large)
 - NF4 QLoRA fine-tuned open-weight LLMs (Gemma-3-27b-it, Qwen3-32b, EXAONE-4.0-32b)
 - Zero-shot prompted LLMs (same models)
 
@@ -29,16 +29,7 @@ We compare:
    pip install -r requirements.txt
 ```
 3. Configure models in `configs/models_config.yaml`.
-4. Run all experiments:
-```bash
-   python src/run_all.py
-```
-   Or run individual steps:
-```bash
-   python src/train_model.py
-   python src/eval_model.py
-   python src/predict_model.py
-```
+4. Run all experiments
 
 ## Repository Structure
 ```
