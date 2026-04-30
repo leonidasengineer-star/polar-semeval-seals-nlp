@@ -1,0 +1,134 @@
+# ==========================================
+# 1. ENCODERS (Full Fine-Tuning)
+# ==========================================
+
+BERT-base-uncased:
+  repo_id: bert-base-uncased
+  model_type: encoder
+  max_length: 64
+  learning_rate: 2.0e-4
+  num_train_epochs: 6
+  per_device_train_batch_size: 32
+  gradient_accumulation_steps: 2
+  weight_decay: 0.01
+  warmup_steps: 10
+  gradient_checkpointing: false
+  precision: bfloat16
+
+DeBERTa-v3-large:
+  repo_id: microsoft/deberta-v3-large
+  model_type: encoder
+  max_length: 64
+  learning_rate: 2.0e-4
+  num_train_epochs: 6
+  per_device_train_batch_size: 32
+  gradient_accumulation_steps: 2
+  weight_decay: 0.01
+  warmup_steps: 10
+  gradient_checkpointing: false
+  precision: bfloat16
+
+ModernBERT-large:
+  repo_id: answerdotai/ModernBERT-large
+  model_type: encoder
+  max_length: 64
+  learning_rate: 2.0e-4
+  num_train_epochs: 6
+  per_device_train_batch_size: 32
+  gradient_accumulation_steps: 2
+  weight_decay: 0.01
+  warmup_steps: 10
+  gradient_checkpointing: false
+  precision: bfloat16
+
+# ==========================================
+# 2. FINE-TUNED LLMs (NF4 QLoRA)
+# ==========================================
+
+Gemma-3-27b-it-ft:
+  repo_id: google/gemma-3-27b-it
+  model_type: ft-llm
+  max_length: 64
+  learning_rate: 2.0e-4
+  num_train_epochs: 6
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  weight_decay: 0.01
+  warmup_steps: 100
+  gradient_checkpointing: false
+  precision: bfloat16
+  quantization: nf4
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - v_proj
+  lr_scheduler_type: cosine
+
+EXAONE-4.0-32b-ft:
+  repo_id: LGAI-EXAONE/EXAONE-4.0-32B
+  model_type: ft-llm
+  max_length: 64
+  learning_rate: 2.0e-4
+  num_train_epochs: 6
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  weight_decay: 0.01
+  warmup_steps: 100
+  gradient_checkpointing: false
+  precision: bfloat16
+  quantization: nf4
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - v_proj
+  lr_scheduler_type: cosine
+
+Qwen3-32b-ft:
+  repo_id: Qwen/Qwen3-32B
+  model_type: ft-llm
+  max_length: 64
+  learning_rate: 2.0e-4
+  num_train_epochs: 6
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  weight_decay: 0.01
+  warmup_steps: 100
+  gradient_checkpointing: false
+  precision: bfloat16
+  quantization: nf4
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - v_proj
+  lr_scheduler_type: cosine
+
+# ==========================================
+# 3. ZERO-SHOT LLMs (NF4 Inference)
+# ==========================================
+
+Gemma-3-27b-it-zs:
+  repo_id: google/gemma-3-27b-it
+  model_type: zs-llm
+  max_length: 128
+  quantization: nf4
+  precision: bfloat16
+
+EXAONE-4.0-32b-zs:
+  repo_id: LGAI-EXAONE/EXAONE-4.0-32B
+  model_type: zs-llm
+  max_length: 128
+  quantization: nf4
+  precision: bfloat16
+
+Qwen3-32b-zs:
+  repo_id: Qwen/Qwen3-32B
+  model_type: zs-llm
+  max_length: 128
+  quantization: nf4
+  precision: bfloat16
